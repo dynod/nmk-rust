@@ -34,13 +34,9 @@ config:
   # Package build dependencies (build scripts)
   rustBuildDependencies: {}
 
-  # Rust ignored lockfile, depending if the project is locked or not
-  rustIgnoredLockfile:
-    __resolver__: nmk_rust.resolvers.RustIgnoredLockfileResolver
-
-  # Rust files to be ignored
-  gitIgnoredFiles:
-    - ${rustIgnoredLockfile}
+  # Rust contributed lockfile
+  extraLockfiles:
+    - ${PROJECTDIR}/Cargo.lock
 
   # Rust version increment from last found tagged version
   rustVersionIncrement: 0.1.0

@@ -1,4 +1,4 @@
-# Tasks
+# 🛠️ Tasks
 
 The **`nmk-rust`** plugin defines the tasks described below.
 
