@@ -1,4 +1,4 @@
-# Features
+# ✨ Features
 
 Once [enabled](usage.md) in an **`nmk`** project, the **`nmk-rust`** plugin provides the following features.
 
@@ -63,9 +63,9 @@ In addition to {ref}`files<rustFormatFileFragments>` and {ref}`items<rustFormatF
 
 ## Ignored lockfile
 
-The default behavior is that **Cargo.lock** file is added to **.gitignore** file (i.e. not kept under source control) -- see **{ref}`${rustIgnoredLockfile}<rustIgnoredLockfile>`**.
+The default behavior is that **Cargo.lock** file is added to **.gitignore** file (i.e. not kept under source control) -- see **[${extraLockfiles}](https://nmk-base.readthedocs.io/en/stable/extend.html#lockfiles)**.
 
-This goes a bit against the Rust default [reproducible builds](https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#ensuring-reproducible-builds) principle, but complies with **`nmk`** projects shared behavior to always grab latest versions when building the project from scratch (in particular in CI environnement).
+This goes a bit against the Rust default [reproducible builds](https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#ensuring-reproducible-builds) principle, but complies with **`nmk`** projects [shared behavior](https://nmk-base.readthedocs.io/en/stable/features.html#lock-files) to always grab latest versions when building the project from scratch (in particular in CI environnement).
 
 ---
 
