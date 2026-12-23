@@ -10,9 +10,6 @@ config:
   rustManifestFileFragments:
     - ${BASEDIR}/templates/manifest.toml.jinja
 
-  # Cargo manifest file items contributions
-  rustManifestFileItems: {}
-
   # Rust edition to be maintained in generated manifest file
   rustEdition: 2024
 
@@ -33,6 +30,12 @@ config:
 
   # Package build dependencies (build scripts)
   rustBuildDependencies: {}
+
+  # Cargo manifest file items contributions
+  rustManifestFileItems:
+    dependencies: ${rustDependencies}
+    dev-dependencies: ${rustDevDependencies}
+    build-dependencies: ${rustBuildDependencies}
 
   # Rust contributed lockfile
   extraLockfiles:

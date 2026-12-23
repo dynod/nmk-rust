@@ -171,9 +171,26 @@ If you create a tag which doesn't match the guessed version in the generated **C
 
 | Type          | Default value |
 | ------------- | ------------- |
-| dict[str,str] | {}            |
+| dict[str,Any] | {}            |
 
 This is the map of current package operational dependencies versions (indexed by name) to insert in the [dependencies](https://doc.rust-lang.org/cargo/guide/dependencies.html) section when generating **{ref}`${rustManifestFile}<rustManifestFile>`** manifest file.
+
+````{note}
+This parameter can be used either to specify simple versions:
+```yaml
+rustDependencies:
+  clap: 4.6.10
+```
+
+Or in a more complex shape to add properties (like `features` or others):
+```yaml
+rustDependencies:
+  clap:
+    version: 4.6.10
+    features:
+      - derive
+```
+````
 
 ---
 
@@ -183,9 +200,11 @@ This is the map of current package operational dependencies versions (indexed by
 
 | Type          | Default value |
 | ------------- | ------------- |
-| dict[str,str] | {}            |
+| dict[str,Any] | {}            |
 
 This is the map of current package development dependencies (used by tools and tests) versions to insert in the [dev-dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#development-dependencies) section when generating **{ref}`${rustManifestFile}<rustManifestFile>`** manifest file.
+
+Expected syntax is the same than for **{ref}`${rustDependencies}<rustDependencies>`** item.
 
 ---
 
@@ -195,9 +214,11 @@ This is the map of current package development dependencies (used by tools and t
 
 | Type          | Default value |
 | ------------- | ------------- |
-| dict[str,str] | {}            |
+| dict[str,Any] | {}            |
 
 This is the map of current package build dependencies (used by build scripts) versions to insert in the [build-dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#build-dependencies) section when generating **{ref}`${rustManifestFile}<rustManifestFile>`** manifest file.
+
+Expected syntax is the same than for **{ref}`${rustDependencies}<rustDependencies>`** item.
 
 ---
 
@@ -245,9 +266,9 @@ This is a list of config fragment files to be merged in generated **{ref}`${rust
 
 ### **`rustConfigFileItems`** -- Cargo config file contributed items
 
-| Type | Default value |
-| ---- | ------------- |
-| Dict | {}            |
+| Type | Default value                                                                                                                                                                                                                 |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dict | {<br> dependencies: {ref}`${rustDependencies}<rustDependencies>`<br> dev-dependencies: {ref}`${rustDevDependencies}<rustDevDependencies>`<br> build-dependencies: {ref}`${rustBuildDependencies}<rustBuildDependencies>`<br>} |
 
 This is a dictionary of items to be contributed in generated **{ref}`${rustConfigFile}<rustConfigFile>`** file.
 
