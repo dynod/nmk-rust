@@ -3,3 +3,23 @@ name = "{{ rustPackage }}"
 version = "{{ rustVersion }}"
 edition = "{{ rustEdition }}"
 authors = ["{{ projectAuthor }}"]
+{% if projectDescription %}
+    description = "{{ projectDescription }}"
+{% endif %}
+{% if projectDocumentation %}
+    documentation = "{{ projectDocumentation }}"
+{% endif %}
+{% if projectReadme %}
+    readme = "{{ projectReadme }}"
+{% endif %}
+{% if projectHomePage %}
+    homepage = "{{ projectHomePage }}"
+{% endif %}
+{% if projectRepository %}
+    repository = "{{ projectRepository }}"
+{% endif %}
+{% if projectLicenseIsStandard %}
+    license = "{{ projectLicense }}"
+{% elif projectLicenseFile %}
+    license-file = "{{ projectLicenseFile }}"
+{% endif %}
