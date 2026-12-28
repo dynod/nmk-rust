@@ -16,9 +16,9 @@ config:
     - nmk-base>=0.26.0
 
   # Extra project data
+  projectDescription: Rust plugin for nmk build system
   pythonProjectFileItems:
     project:
-      description: Rust plugin for nmk build system
       entry-points:
         buildenv_template: # buildenv >=2 template
           nmk.rust: nmk_rust._buildenv.template:NmkRustProjectTemplate

@@ -42,10 +42,18 @@ The **`cargo`** [manifest file](https://doc.rust-lang.org/cargo/reference/manife
 
 In addition to {ref}`files<rustManifestFileFragments>` and {ref}`items<rustManifestFileItems>` that can be contributed by the project, **`nmk-rust`** generates the following items by default:
 
-- [**package.name**](https://doc.rust-lang.org/cargo/reference/manifest.html#the-name-field): set to **{ref}`${rustPackage}<rustPackage>`**
-- [**package.version**](https://doc.rust-lang.org/cargo/reference/manifest.html#the-version-field): set to **{ref}`${rustVersion}<rustVersion>`**
-- [**package.edition**](https://doc.rust-lang.org/cargo/reference/manifest.html#the-edition-field): set to **{ref}`${rustEdition}<rustEdition>`**
-- [**package.authors**](https://doc.rust-lang.org/cargo/reference/manifest.html#the-authors-field): set to ["[**${projectAuthor}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectauthor-project-author)"]
+- **package** section:
+  - [**name**](https://doc.rust-lang.org/cargo/reference/manifest.html#the-name-field): set to **{ref}`${rustPackage}<rustPackage>`**
+  - [**version**](https://doc.rust-lang.org/cargo/reference/manifest.html#the-version-field): set to **{ref}`${rustVersion}<rustVersion>`**
+  - [**edition**](https://doc.rust-lang.org/cargo/reference/manifest.html#the-edition-field): set to **{ref}`${rustEdition}<rustEdition>`**
+  - [**authors**](https://doc.rust-lang.org/cargo/reference/manifest.html#the-authors-field): set to ["[**${projectAuthor}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectauthor)"]
+  - [**description**](https://doc.rust-lang.org/beta/cargo/reference/manifest.html#the-description-field): set to [**${projectDescription}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectdescription)
+  - [**documentation**](https://doc.rust-lang.org/beta/cargo/reference/manifest.html#the-documentation-field): set to [**${projectDocumentation}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectdocumentation)
+  - [**readme**](https://doc.rust-lang.org/beta/cargo/reference/manifest.html#the-readme-field): set to [**${projectReadme}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectreadme)
+  - [**homepage**](https://doc.rust-lang.org/beta/cargo/reference/manifest.html#the-homepage-field): set to [**${projectHomePage}**](https://nmk-base.readthedocs.io/en/stable/config.html#projecthomepage)
+  - [**repository**](https://doc.rust-lang.org/beta/cargo/reference/manifest.html#the-repository-field): set to [**${projectRepository}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectrepository)
+  - [**license**](https://doc.rust-lang.org/beta/cargo/reference/manifest.html#the-license-and-license-file-fields): set to [**${projectLicense}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectlicense), only if [**${projectLicenseIsStandard}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectlicenseisstandard) is `True`
+  - [**license-file**](https://doc.rust-lang.org/beta/cargo/reference/manifest.html#the-license-and-license-file-fields): set to [**${projectLicenseFile}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectlicensefile), only if [**${projectLicenseIsStandard}**](https://nmk-base.readthedocs.io/en/stable/config.html#projectlicenseisstandard) is `False` and license file is defined
 - [**dependencies**](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#specifying-dependencies-from-cratesio): generated from **{ref}`${rustDependencies}<rustDependencies>`**
 - [**dev-dependencies**](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#development-dependencies): generated from **{ref}`${rustDevDependencies}<rustDevDependencies>`**
 - [**build-dependencies**](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#build-dependencies): generated from **{ref}`${rustBuildDependencies}<rustBuildDependencies>`**
